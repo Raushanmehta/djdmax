@@ -28,6 +28,7 @@ const footerData = {
         { label: "My Account", path: "/account" },
         { label: "Booking History", path: "/account/booking" },
         { label: "Booking Cancellation", path: "/account/booking" },
+        { label: "Artist Booking", path: "/artist" },
       ],
     },
     {
@@ -39,6 +40,7 @@ const footerData = {
         { label: "Gallery", path: "/gallery" },
         { label: "Portfolio", path: "/portfolio" },
         { label: "Blogs", path: "/blogs" },
+        { label: "Contact Us", path: "/contact" },
       ],
     },
     {

@@ -11,6 +11,7 @@ import FaqSection from './section/FqaSection'
 import StatsSection from './section/StatsSection'
 import CtaSection from './section/CtaSection'
 import Dis from './section/Dis'
+import ArtistSection from './section/ArtistSection'
 
 const Home = () => {
   return (
@@ -21,12 +22,13 @@ const Home = () => {
       <AboutSection />
       <EventSection />
       <ProcessSection />
-      <GallarySection />
-      <Dis/>
-      {/* <CtaSection /> */}
+      <ArtistSection />
+      {/* <Dis/> */}
+      <CtaSection />
       <TestimonialsSection />
+      <GallarySection />
       <TrustedSection />
-      <FaqSection />
+      {/* <FaqSection /> */}
     </div>
   )
 }

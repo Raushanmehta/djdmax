@@ -26,6 +26,8 @@ import AboutPage from "@/page/about/AboutPage";
 import ContactPage from "@/page/contact/ContactPage";
 import GalleryPage from "@/page/gallery/GalleryPage";
 import BlogPage from "@/page/blog/BlogPage";
+import PortfolioPage from "@/page/portfolio/PortfolioPage";
+import ArtistPage from "@/page/artist/ArtistPage";
 
 
 const router = createBrowserRouter([
@@ -38,6 +40,8 @@ const router = createBrowserRouter([
       { path: "gallery", element: <GalleryPage /> },
       { path: "contact", element: <ContactPage /> },
       { path: "blog", element: <BlogPage/>},
+      { path: "portfolio", element: <PortfolioPage /> },
+      { path: "artist", element: <ArtistPage /> },
       { path: "events", element: <Event /> },
       { path: "events/:category", element: <Event /> },
       {path: "events-details/:categoryId/:name/:eventId", element: <EventDetails />},

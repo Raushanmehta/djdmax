@@ -114,6 +114,18 @@ export default function Navbar() {
                 <NavigationMenuItem>
                   <NavigationMenuLink asChild>
                     <Link
+                      to="/Artist"
+                      className="hover:text-orange-500 transition
+                    font-semibold"
+                    >
+                      Artists
+                    </Link>
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+
+                <NavigationMenuItem>
+                  <NavigationMenuLink asChild>
+                    <Link
                       to="/about"
                       className="hover:text-orange-500 transition 
                     font-semibold"
@@ -123,31 +135,7 @@ export default function Navbar() {
                   </NavigationMenuLink>
                 </NavigationMenuItem>
 
-                <NavigationMenuItem>
-                  <NavigationMenuLink asChild>
-                    <Link
-                      to="/gallary"
-                      className="hover:text-orange-500 transition
-                    font-semibold"
-                    >
-                      Gallary
-                    </Link>
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-
-                <NavigationMenuItem>
-                  <NavigationMenuLink asChild>
-                    <Link
-                      to="/blog"
-                      className="hover:text-orange-500 transition
-                    font-semibold"
-                    >
-                      Blog
-                    </Link>
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-
-                <NavigationMenuItem>
+                 <NavigationMenuItem>
                   <NavigationMenuLink asChild>
                     <Link
                       to="/portfolio"
@@ -162,14 +150,28 @@ export default function Navbar() {
                 <NavigationMenuItem>
                   <NavigationMenuLink asChild>
                     <Link
-                      to="/contact"
+                      to="/gallery"
                       className="hover:text-orange-500 transition
                     font-semibold"
                     >
-                      Contact
+                      Gallery
                     </Link>
                   </NavigationMenuLink>
                 </NavigationMenuItem>
+
+
+                <NavigationMenuItem>
+                  <NavigationMenuLink asChild>
+                    <Link
+                      to="/blog"
+                      className="hover:text-orange-500 transition
+                    font-semibold"
+                    >
+                      Blog
+                    </Link>
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+
               </NavigationMenuList>
             </NavigationMenu>
           </div>
@@ -276,9 +278,10 @@ export default function Navbar() {
                     { name: "Home", to: "/" },
                     { name: "Events", to: "/events" },
                     { name: "About", to: "/about" },
-                    { name: "Gallery", to: "/gallary" },
+                    { name: "Gallery", to: "/gallery" },
                     { name: "Portfolio", to: "/portfolio" },
                     { name: "Blog", to: "/blog" },
+                    { name: "Contact", to: "/contact" },
                   ].map((item) => (
                     <SheetClose asChild key={item.to}>
                       <Link
