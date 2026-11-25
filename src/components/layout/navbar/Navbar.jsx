@@ -114,7 +114,7 @@ export default function Navbar() {
                 <NavigationMenuItem>
                   <NavigationMenuLink asChild>
                     <Link
-                      to="/Artist"
+                      to="/artist"
                       className="hover:text-orange-500 transition
                     font-semibold"
                     >

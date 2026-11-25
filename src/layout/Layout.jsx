@@ -1,4 +1,4 @@
-import AnnouncementBar from "@/components/common/AnnouncementBar";
+import TopBar from "@/components/common/TopBar";
 import Footer from "@/components/layout/footer/Footer";
 import Navbar from "@/components/layout/navbar/Navbar";
 import { Outlet } from "react-router-dom";
@@ -6,9 +6,9 @@ import { Outlet } from "react-router-dom";
 const Layout = () => {
   return (
     <>
-    <AnnouncementBar />
+      <TopBar />
       <Navbar />
-      <main > 
+      <main>
         <Outlet />
       </main>
       <Footer />

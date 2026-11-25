@@ -6,44 +6,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import ArtistCard from "../components/cards/ArtistCard";
-
-const artists = [
-  {
-    name: "DJ Alex Storm",
-    role: "EDM & Festival DJ",
-    category: "EDM",
-    image: "https://i.pinimg.com/1200x/ad/85/4f/ad854f5c5532534e5a65484f1a16ea1d.jpg",
-    description: "High-energy festival sets with live crowd interaction, custom mashups and a sound built for unforgettable nights.",
-  },
-  {
-    name: "Aria Blaze",
-    role: "Club & Party DJ",
-    category: "Club",
-    image: "https://i.pinimg.com/1200x/ad/85/4f/ad854f5c5532534e5a65484f1a16ea1d.jpg",
-    description: "A versatile club performer blending house, Bollywood and international party anthems into a seamless experience.",
-  },
-  {
-    name: "Ryan Knight",
-    role: "Wedding Music Curator",
-    category: "Wedding",
-    image: "https://i.pinimg.com/1200x/ad/85/4f/ad854f5c5532534e5a65484f1a16ea1d.jpg",
-    description: "Elegant celebrations with carefully curated music for ceremonies, receptions and every special wedding moment.",
-  },
-  {
-    name: "Neon Vibe",
-    role: "Bollywood & Retro DJ",
-    category: "Bollywood",
-    image: "https://i.pinimg.com/1200x/ad/85/4f/ad854f5c5532534e5a65484f1a16ea1d.jpg",
-    description: "A crowd favorite delivering classic hits and modern Bollywood favorites for parties of every size.",
-  },
-  {
-    name: "Mia Nova",
-    role: "Corporate Event DJ",
-    category: "Corporate",
-    image: "https://i.pinimg.com/1200x/ad/85/4f/ad854f5c5532534e5a65484f1a16ea1d.jpg",
-    description: "Professional, polished and audience-ready entertainment for launches, dinners and large corporate events.",
-  },
-];
+import { artists } from "@/page/artist/artistData";
 
 export default function ArtistSection() {
   return (
