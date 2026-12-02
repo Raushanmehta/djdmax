@@ -1,5 +1,6 @@
-import AppHeader from "@/admin/components/AppHeader";
-import AppSidebar from "@/admin/components/AppSidebar";
+
+import AppHeader from "@/admin/components/layout/AppHeader";
+import AppSidebar from "@/admin/components/layout/AppSidebar";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { Outlet } from "react-router-dom";
 

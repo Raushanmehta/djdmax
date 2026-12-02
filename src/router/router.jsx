@@ -21,7 +21,8 @@ import UserResetPassword from "@/page/auth/ResetPassword";
 import AdminAccount from "@/admin/page/account/AdminAccount";
 import Calendar from "@/admin/page/calender/Calender";
 import AddEvent from "@/admin/page/event/AddEvent";
-import Email from "@/admin/page/email/Email";
+import Customer from "@/admin/page/customer/Customer";
+import Email from "@/admin/page/email-support/Email";
 import AboutPage from "@/page/about/AboutPage";
 import ContactPage from "@/page/contact/ContactPage";
 import GalleryPage from "@/page/gallery/GalleryPage";
@@ -29,7 +30,9 @@ import BlogPage from "@/page/blog/BlogPage";
 import PortfolioPage from "@/page/portfolio/PortfolioPage";
 import ArtistPage from "@/page/artist/ArtistPage";
 import ArtistDetailPage from "@/page/artist/ArtistDetailPage";
-import NotFoundPage from "@/page/404/NotFoundPage";
+import NotFound from "@/page/404/NotFound";
+import Artist from "@/admin/page/artist/Artist";
+
 
 
 const router = createBrowserRouter([
@@ -61,7 +64,7 @@ const router = createBrowserRouter([
           { path: "account/*", element: <Account /> },
         ]
       },
-      { path: "*", element: <NotFoundPage /> },
+      { path: "*", element: <NotFound /> },
     ],
   },
 
@@ -78,6 +81,8 @@ const router = createBrowserRouter([
           { path: "events", element: <Events /> },
           { path: "create-event", element: <AddEvent /> },
           { path: "bookings-orders", element: <BookingOrder /> },
+          { path: "artist", element: <Artist/> },
+          { path: "customers", element: <Customer/>},
           { path: "account/profile", element: <AdminAccount /> },
           { path: "calender", element: <Calendar /> },
           { path: "email", element: <Email /> },

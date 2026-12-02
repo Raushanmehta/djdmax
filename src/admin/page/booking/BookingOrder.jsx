@@ -3,10 +3,10 @@ import BookingOrderTable from './BookingOrderTable'
 
 const BookingOrder = () => {
   return (
-    <div className="">
+    <main >
       <h2 className="text-2xl font-semibold mb-6">Booking Order</h2>
         <BookingOrderTable/>
-    </div>
+    </main>
   )
 }
 

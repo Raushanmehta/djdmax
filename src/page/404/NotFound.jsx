@@ -1,7 +1,7 @@
 import { ArrowRight, Headphones, Home, Music2 } from "lucide-react";
 import { Link } from "react-router-dom";
 
-export default function NotFoundPage() {
+export default function NotFound() {
   return (
     <main className="relative flex min-h-[65vh] py-10 md:py-16 lg:py-20 px-4 items-center justify-center overflow-hidden bg-gradient-to-br from-orange-50 via-white to-gray-100 px-4 py-16 transition-colors dark:from-gray-950 dark:via-gray-950 dark:to-gray-900 sm:py-24">
       <div
