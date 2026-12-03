@@ -1,3 +1,4 @@
+import PageTopSection from "@/components/common/PageTopSection";
 import PrivacyPolicySection from "./PrivacyPolicySection";
 
 export default function PrivacyPolicy() {

@@ -32,6 +32,8 @@ import ArtistPage from "@/page/artist/ArtistPage";
 import ArtistDetailPage from "@/page/artist/ArtistDetailPage";
 import NotFound from "@/page/404/NotFound";
 import Artist from "@/admin/page/artist/Artist";
+import PrivacyPolicy from "@/page/privacy-policy/PrivacyPolicy";
+import Faqs from "@/page/faqs/Faqs";
 
 
 
@@ -50,7 +52,9 @@ const router = createBrowserRouter([
       { path: "artist/:slug", element: <ArtistDetailPage /> },
       { path: "events", element: <Event /> },
       { path: "events/:category", element: <Event /> },
-      {path: "events-details/:categoryId/:name/:eventId", element: <EventDetails />},
+      { path: "events-details/:categoryId/:name/:eventId", element: <EventDetails />},
+      { path: "faqs", element: <Faqs /> },
+      { path: "privacy-policy", element: <PrivacyPolicy /> },
       { path: "login", element: <Login /> },
       { path: "register", element: <Register /> },
       { path: "forgot-password", element: <UserForgetPassword /> },
