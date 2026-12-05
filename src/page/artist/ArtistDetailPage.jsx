@@ -1,11 +1,18 @@
 import { Link, useParams } from "react-router-dom";
 import {
   ArrowLeft,
-  ArrowRight,
+  BriefcaseBusiness,
   CalendarDays,
+  IndianRupee,
   Music2,
   Star,
 } from "lucide-react";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaYoutube,
+} from "react-icons/fa";
 import { artists } from "./artistData";
 
 export default function ArtistDetailPage() {
@@ -32,9 +39,12 @@ export default function ArtistDetailPage() {
     );
   }
 
-  const relatedArtists = artists
-    .filter((item) => item.slug !== artist.slug)
-    .slice(0, 3);
+  const socialLinks = [
+    { name: "Facebook", icon: FaFacebookF, href: "#" },
+    { name: "Instagram", icon: FaInstagram, href: "#" },
+    { name: "LinkedIn", icon: FaLinkedinIn, href: "#" },
+    { name: "YouTube", icon: FaYoutube, href: "#" },
+  ];
 
   return (
     <main className="bg-white text-gray-900 dark:bg-gray-950 dark:text-white">
@@ -86,15 +96,45 @@ export default function ArtistDetailPage() {
                   No ratings yet
                 </span>
                 <span>{artist.category}</span>
+                <span className="inline-flex items-center gap-2">
+                  <BriefcaseBusiness size={17} className="text-orange-400" />
+                  {artist.experience}
+                </span>
               </div>
 
-              <Link
-                to="/contact"
-                className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-orange-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-orange-600"
-              >
-                <CalendarDays size={18} />
-                Book this artist
-              </Link>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <div className="rounded-xl border border-white/15 bg-white/10 px-5 py-3 backdrop-blur-sm">
+                  <p className="text-xs font-medium uppercase tracking-[0.16em] text-white/60">
+                    Starting price
+                  </p>
+                  <p className="mt-1 flex items-center text-xl font-black text-white">
+                    <IndianRupee size={19} />
+                    {artist.price.replace("₹", "")}
+                  </p>
+                </div>
+                <Link
+                  to="/contact"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-orange-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-orange-600"
+                >
+                  <CalendarDays size={18} />
+                  Book Artist
+                </Link>
+              </div>
+
+              <div className="mt-6 flex items-center gap-3">
+                <span className="text-sm font-medium text-white/60">Follow</span>
+                {socialLinks.map(({ name, icon: Icon, href }) => (
+                  <a
+                    key={name}
+                    href={href}
+                    aria-label={name}
+                    title={name}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:border-orange-400 hover:bg-orange-500"
+                  >
+                    <Icon size={16} />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -160,8 +200,37 @@ export default function ArtistDetailPage() {
         </div>
       </section>
 
-      <section className="bg-gray-50 px-4 py-14 dark:bg-gray-900/50 md:py-20">
-        <div className="mx-auto max-w-[1330px]">
+       <section className="mx-auto max-w-[1330px] px-4 py-14 md:py-20">
+        <div className="mb-8">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-orange-500">
+            Career Journey
+          </p>
+          <h2 className="mt-2 text-3xl font-bold sm:text-4xl">
+            Working Experience
+          </h2>
+        </div>
+
+        <div className="grid gap-5 md:grid-cols-2">
+          {artist.workingExperience.map((experience) => (
+            <article
+              key={`${experience.year}-${experience.title}`}
+              className="relative overflow-hidden rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900 sm:p-8"
+            >
+              <div className="absolute left-0 top-0 h-full w-1 bg-orange-500" />
+              <p className="text-sm font-bold text-orange-500">
+                {experience.year}
+              </p>
+              <h3 className="mt-3 text-xl font-bold">{experience.title}</h3>
+              <p className="mt-3 leading-7 text-gray-600 dark:text-gray-300">
+                {experience.detail}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-gray-50 py-14 dark:bg-gray-900/50 md:py-20">
+        <div className="mx-auto max-w-[1330px] px-4">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.2em] text-orange-500">
@@ -230,58 +299,6 @@ export default function ArtistDetailPage() {
         </div>
       </section>
 
-      <section className="bg-gray-50 px-4 py-14 dark:bg-gray-900/50 md:py-20">
-        <div className="mx-auto max-w-[1330px]">
-          <div className="mb-8 flex items-end justify-between gap-4">
-            <div>
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-orange-500">
-                Find your sound
-              </p>
-              <h2 className="mt-2 text-3xl font-bold sm:text-4xl">
-                Related Artists
-              </h2>
-            </div>
-            <Link
-              to="/artist"
-              className="hidden items-center gap-2 font-semibold text-orange-500 transition-colors hover:text-orange-600 sm:inline-flex"
-            >
-              View all
-              <ArrowRight size={18} />
-            </Link>
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {relatedArtists.map((relatedArtist) => (
-              <Link
-                key={relatedArtist.slug}
-                to={`/artist/${relatedArtist.slug}`}
-                className="group overflow-hidden rounded-2xl border border-gray-200 bg-white transition-shadow hover:shadow-xl dark:border-gray-800 dark:bg-gray-900"
-              >
-                <div className="aspect-[16/10] overflow-hidden">
-                  <img
-                    src={relatedArtist.image}
-                    alt={relatedArtist.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="flex items-center justify-between gap-4 p-5">
-                  <div>
-                    <h3 className="text-lg font-bold">{relatedArtist.name}</h3>
-                    <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                      {relatedArtist.role}
-                    </p>
-                  </div>
-                  <ArrowRight
-                    size={20}
-                    className="shrink-0 text-orange-500 transition-transform group-hover:translate-x-1"
-                  />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
     </main>
   );
 }

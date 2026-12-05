@@ -23,12 +23,10 @@ const Home = () => {
       <EventSection />
       <ProcessSection />
       <ArtistSection />
-      {/* <Dis/> */}
       <CtaSection />
       <TestimonialsSection />
-      <GallarySection />
       <TrustedSection />
-      {/* <FaqSection /> */}
+      <GallarySection />
     </div>
   )
 }
