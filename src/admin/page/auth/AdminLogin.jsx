@@ -4,7 +4,7 @@ import * as Yup from "yup";
 import { FaEnvelope, FaLock } from "react-icons/fa";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { matchPath, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { toast } from "sonner";
 
@@ -34,6 +34,11 @@ const AdminLogin = () => {
     }),
 
     onSubmit: async (values) => {
+      if (!remember) {
+        toast.error("Enable Remember me before logging in");
+        return;
+      }
+
       try {
         setLoading(true);
         await loginAdmin(values.email, values.password);
@@ -117,6 +122,9 @@ const AdminLogin = () => {
             <div className="flex items-center mb-6">
               <button
                 type="button"
+                role="switch"
+                aria-checked={remember}
+                aria-label="Remember me"
                 onClick={() => setRemember(!remember)}
                 className={`w-12 h-6 flex items-center rounded-full p-1 transition ${
                   remember ? "bg-orange-500" : "bg-gray-300"
@@ -135,9 +143,10 @@ const AdminLogin = () => {
             {/* Submit Button */}
             <Button
               type="submit"
-              disabled={loading}
+              disabled={loading || !remember}
               className="w-full py-6 rounded-lg text-white font-semibold shadow-md 
-              bg-gradient-to-tl from-[#c2410c] via-[#f97316] to-[#fdba74] 
+              bg-gradient-to-tl from-[#c2410c] via-[#f97316] to-[#fdba74]
+              disabled:cursor-not-allowed disabled:opacity-50
               hover:opacity-90 transition flex items-center justify-center gap-2"
             >
               {loading && <Loader2 className="animate-spin" size={18} />}

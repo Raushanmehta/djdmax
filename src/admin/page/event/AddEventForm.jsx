@@ -31,8 +31,6 @@ import TiptapEditor from "@/components/TiptapEditor"
 import { categoryAPI, adminAPI } from "@/lib/api"
 import { useNavigate, useSearchParams } from "react-router-dom"
 
-import { locations } from "@/data/filter/location"
-
 const validationSchema = Yup.object({
   title: Yup.string()
     .min(5, "Title must be at least 5 characters")
@@ -399,7 +397,7 @@ export default function AddEventForm() {
             {/* Submit */}
             <Button
               type="submit"
-              className="w-full"
+              className="w-full bg-orange-500 hover:bg-black text-black hover:text-white cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               variant="default"
               disabled={submitting}
             >

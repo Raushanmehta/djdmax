@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, Navigate } from "react-router-dom";
 import { ProtectedAdminRoute, ProtectedUserRoute } from "./ProtectedRoute";
 import Dashboard from "@/admin/page/dashboard/Dashboard";
 import Events from "@/admin/page/event/Events";
@@ -12,6 +12,10 @@ import EventDetails from "@/page/eventDetails/EventDetails";
 import Home from "@/page/home/Home";
 import AdminLayout from "@/layout/AdminLayout";
 import BookingOrder from "@/admin/page/booking/BookingOrder";
+import BookingStatusPage from "@/admin/page/booking/BookingStatusPage";
+import AdminBookingDetails from "@/admin/page/booking/AdminBookingDetails";
+import Customer from "@/admin/page/customer/Customer";
+import CustomerDetails from "@/admin/page/customer/CustomerDetails";
 import AdminLogin from "@/admin/page/auth/AdminLogin";
 import ForgetPassword from "@/admin/page/auth/ForgetPassword";
 import ResetPassword from "@/admin/page/auth/ResetPassword";
@@ -19,9 +23,12 @@ import Register from "@/page/auth/Register";
 import UserForgetPassword from "@/page/auth/ForgetPassword";
 import UserResetPassword from "@/page/auth/ResetPassword";
 import AdminAccount from "@/admin/page/account/AdminAccount";
+import UpdateAdminProfile from "@/admin/page/account/UpdateAdminProfile";
+import ChangeAdminPassword from "@/admin/page/account/ChangeAdminPassword";
 import Calendar from "@/admin/page/calender/Calender";
 import AddEvent from "@/admin/page/event/AddEvent";
-import Customer from "@/admin/page/customer/Customer";
+import UpdateEvent from "@/admin/page/event/UpdateEvent";
+import AdminEventDetails from "@/admin/page/event/AdminEventDetails";
 import Email from "@/admin/page/email-support/Email";
 import AboutPage from "@/page/about/AboutPage";
 import ContactPage from "@/page/contact/ContactPage";
@@ -84,10 +91,24 @@ const router = createBrowserRouter([
           { path: "dashboard", element: <Dashboard /> },
           { path: "events", element: <Events /> },
           { path: "create-event", element: <AddEvent /> },
+          { path: "update-event", element: <UpdateEvent /> },
+          { path: "event-details", element: <Navigate to="/admin/events" replace /> },
+          { path: "event-details/:id", element: <AdminEventDetails /> },
           { path: "bookings-orders", element: <BookingOrder /> },
+          { path: "booking-pending", element: <BookingStatusPage status="PENDING" /> },
+          { path: "booking-confirmed", element: <BookingStatusPage status="CONFIRMED" /> },
+          { path: "booking-ongoing", element: <BookingStatusPage status="ONGOING" /> },
+          { path: "booking-completed", element: <BookingStatusPage status="COMPLETED" /> },
+          { path: "booking-cancelled", element: <BookingStatusPage status="CANCELLED" /> },
+          { path: "booking-details", element: <Navigate to="/admin/bookings-orders" replace /> },
+          { path: "booking-details/:id", element: <AdminBookingDetails /> },
+          { path: "customer-details", element: <Navigate to="/admin/customers" replace /> },
+          { path: "customer-details/:id", element: <CustomerDetails /> },
           { path: "artist", element: <Artist/> },
           { path: "customers", element: <Customer/>},
           { path: "account/profile", element: <AdminAccount /> },
+          { path: "update-profile", element: <UpdateAdminProfile /> },
+          { path: "update-password", element: <ChangeAdminPassword /> },
           { path: "calender", element: <Calendar /> },
           { path: "email", element: <Email /> },
         ]

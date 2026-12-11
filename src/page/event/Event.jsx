@@ -15,7 +15,7 @@ const ITEMS_PER_PAGE = 8;
 const Event = () => {
   const isMobile = useIsMobile();
   const { category: categorySlug } = useParams();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const [sort, setSort] = useState("");
   const [page, setPage] = useState(1);

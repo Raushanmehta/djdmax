@@ -43,9 +43,6 @@ const AppSidebar = () => {
 
   const eventsRoutes = [
     { path: "/admin/events", label: "All Events" },
-    { path: "/admin/create-event", label: "Create Event" },
-    { path: "/admin/update-event", label: "Update Event" },
-    { path: "/admin/event-details", label: "Event Details" },
     { path: "/admin/categories", label: "Categories" },
     { path: "/admin/featured-events", label: "Featured Events" },
   ];
@@ -57,7 +54,6 @@ const AppSidebar = () => {
     { path: "/admin/booking-ongoing", label: "Ongoing" },
     { path: "/admin/booking-completed", label: "Completed" },
     { path: "/admin/booking-cancelled", label: "Cancelled" },
-    { path: "/admin/booking-details", label: "Booking Details" },
   ];
 
   const artistRoutes = [
@@ -80,7 +76,6 @@ const AppSidebar = () => {
 
   const customersRoutes = [
     { path: "/admin/customers", label: "All Customers" },
-    { path: "/admin/customer-details", label: "Customer Details" },
   ];
 
   const paymentsRoutes = [
@@ -99,7 +94,6 @@ const AppSidebar = () => {
 
   const accountRoutes = [
     { path: "/admin/account/profile", label: "Profile" },
-    { path: "/admin/update-profile", label: "Update Profile" },
     { path: "/admin/update-password", label: "Change Password" },
   ];
 

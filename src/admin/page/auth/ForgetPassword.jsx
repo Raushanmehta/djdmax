@@ -53,7 +53,7 @@ const ForgetPassword = () => {
           </h1>
 
           <p className="text-gray-500 mb-8 text-center">
-            Enter your email to receive reset link
+            Enter your registered admin email. We’ll send you a secure password reset link.
           </p>
 
           <form onSubmit={formik.handleSubmit}>
@@ -98,8 +98,8 @@ const ForgetPassword = () => {
 
           {/* Success Message */}
           {success && (
-            <p className="text-green-600 text-center mt-6 font-medium">
-              Reset link sent successfully 🚀
+            <p role="status" className="text-green-600 text-center mt-6 font-medium">
+              If this email belongs to the admin account, a reset link will arrive shortly. The link expires in 10 minutes.
             </p>
           )}
 

@@ -11,6 +11,8 @@ import { MdEmail } from "react-icons/md";
 import { IoLocationSharp } from "react-icons/io5";
 import { FaFacebookF, FaLinkedinIn, FaYoutube } from "react-icons/fa";
 import { RiInstagramFill } from "react-icons/ri";
+import { toast } from "sonner";
+import { contactAPI } from "@/lib/api";
 
 const socialLinks = [
   { name: "Facebook", icon: FaFacebookF },
@@ -52,26 +54,29 @@ export default function ContactSection() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setSuccess("");
 
-    if (validate()) {
-      setIsLoading(true);
-      setTimeout(() => {
-        console.log("Form submitted:", formData);
-        setSuccess("Your message has been sent successfully!");
-        setFormData({
-          firstName: "",
-          lastName: "",
-          email: "",
-          phone: "",
-          subject: "",
-          message: "",
-          gdpr: false,
-        });
-        setIsLoading(false);
-      }, 2000);
+    if (!validate()) return;
+
+    setIsLoading(true);
+    try {
+      await contactAPI.sendMessage(formData);
+      setSuccess("Your message has been sent successfully!");
+      setFormData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        subject: "",
+        message: "",
+        gdpr: false,
+      });
+    } catch (error) {
+      toast.error(error.message || "Failed to send your message");
+    } finally {
+      setIsLoading(false);
     }
   };
   return (

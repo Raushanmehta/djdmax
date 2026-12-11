@@ -8,6 +8,7 @@ import { toast } from "sonner"
 import { useAuth } from "@/context/AuthContext"
 import { Loader2 } from "lucide-react"
 import AdminLoginLogsTable from "./AdminLoginLogsTable"
+import { useNavigate } from "react-router-dom"
 
 const Info = ({ label, value }) => (
   <div>
@@ -26,6 +27,7 @@ const SocialIcon = ({ icon }) => (
 
 const AdminAccount = () => {
   const { admin } = useAuth()
+  const navigate = useNavigate()
   const [profile, setProfile] = useState(null)
   const [loading, setLoading] = useState(true)
 
@@ -86,6 +88,7 @@ const AdminAccount = () => {
               </div>
 
               <Button
+                onClick={() => navigate("/admin/update-profile")}
                 className="rounded-full flex items-center gap-2 border
                 border-orange-400 hover:bg-orange-500"
               >
@@ -100,6 +103,7 @@ const AdminAccount = () => {
           <CardHeader className="flex flex-row items-center justify-between p-6 pb-2">
             <h3 className="font-semibold">Personal Information</h3>
             <Button
+              onClick={() => navigate("/admin/update-profile")}
               size="sm"
               className="rounded-full flex items-center gap-2 border
                 border-orange-400 hover:bg-orange-500"
@@ -121,6 +125,7 @@ const AdminAccount = () => {
           <CardHeader className="flex flex-row items-center justify-between p-6 pb-2">
             <h3 className="font-semibold">Address</h3>
             <Button
+              onClick={() => navigate("/admin/update-profile")}
               size="sm"
               className="rounded-full flex items-center gap-2 border
                 border-orange-400 hover:bg-orange-500"

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react"
-import { Search, Plus, Trash2, Pencil } from "lucide-react"
+import { Search, Plus, Trash2, Pencil, Eye } from "lucide-react"
 import { toast } from "sonner"
 
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
@@ -188,8 +188,19 @@ const EventTable = () => {
                         <Button
                           size="icon"
                           variant="ghost"
-                          className="text-blue-500 hover:text-blue-700"
-                          onClick={() => navigate(`/admin/create-event?edit=${event.id}`)}
+                          className="text-gray-600 hover:text-orange-600 cursor-pointer"
+                          aria-label={`View details for ${event.title}`}
+                          title="View event details"
+                          onClick={() => navigate(`/admin/event-details/${encodeURIComponent(event.id)}`)}
+                        >
+                          <Eye size={15} />
+                        </Button>
+
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          className="text-blue-500 hover:text-blue-700 cursor-pointer"
+                          onClick={() => navigate(`/admin/update-event?edit=${encodeURIComponent(event.id)}`)}
                         >
                           <Pencil size={15} />
                         </Button>
@@ -199,13 +210,13 @@ const EventTable = () => {
                             <Button
                               size="icon"
                               variant="ghost"
-                              className="text-red-500 hover:text-red-700"
+                              className="text-red-500 hover:text-red-700 cursor-pointer"
                               disabled={deletingId === event.id}
                             >
                               <Trash2 size={15} />
                             </Button>
                           </AlertDialogTrigger>
-                          <AlertDialogContent>
+                          <AlertDialogContent className="bg-white border border-orange-500">
                             <AlertDialogHeader>
                               <AlertDialogTitle>Delete Event?</AlertDialogTitle>
                               <AlertDialogDescription>
@@ -213,9 +224,11 @@ const EventTable = () => {
                               </AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
-                              <AlertDialogCancel>Cancel</AlertDialogCancel>
+                              <AlertDialogCancel className="bg-black hover:bg-orange-500 text-white cursor-pointer transition-colors">
+                                Cancel
+                              </AlertDialogCancel>
                               <AlertDialogAction
-                                className="bg-red-500 hover:bg-red-600"
+                                className="bg-red-500 hover:bg-red-600 text-white cursor-pointer transition-colors"
                                 onClick={() => handleDelete(event.id)}
                               >
                                 Delete

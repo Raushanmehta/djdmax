@@ -72,6 +72,11 @@ export const authAPI = {
     request('/auth/me'),
 };
 
+export const contactAPI = {
+  sendMessage: (body) =>
+    request('/contact', { method: 'POST', body: JSON.stringify(body) }),
+};
+
 // ========================
 // ADMIN APIs
 // ========================
@@ -97,9 +102,24 @@ export const adminAPI = {
   updateProfile: (body) =>
     request('/admin/profile', { method: 'PUT', body: JSON.stringify(body) }, true),
 
+  updatePassword: (body) =>
+    request('/admin/password', { method: 'PUT', body: JSON.stringify(body) }, true),
+
+  getCustomers: () =>
+    request('/admin/customers', {}, true),
+
+  getCustomer: (id) =>
+    request(`/admin/customers/${encodeURIComponent(id)}`, {}, true),
+
+  getContactMessages: () =>
+    request('/admin/contact-messages', {}, true),
+
   // Event Management
   getEvents: () =>
     request('/admin/events', {}, true),
+
+  getEvent: (id) =>
+    request(`/admin/events/${encodeURIComponent(id)}`, {}, true),
 
   createEvent: (body) =>
     request('/admin/events', { method: 'POST', body: JSON.stringify(body) }, true),

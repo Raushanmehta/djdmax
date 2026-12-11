@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react"
-import { Search } from "lucide-react"
+import { Eye, Search } from "lucide-react"
 import { toast } from "sonner"
 
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
@@ -34,22 +34,25 @@ import {
 } from "@/components/ui/select"
 
 import { bookingAPI } from "@/lib/api"
+import { useNavigate } from "react-router-dom"
 
 const ITEMS_PER_PAGE = 8
 
 const statusColors = {
     PENDING: "bg-yellow-100 text-yellow-700 border-yellow-300",
     CONFIRMED: "bg-green-100 text-green-700 border-green-300",
+    ONGOING: "bg-purple-100 text-purple-700 border-purple-300",
     CANCELLED: "bg-red-100 text-red-700 border-red-300",
     COMPLETED: "bg-blue-100 text-blue-700 border-blue-300",
 }
 
-const BookingOrderTable = () => {
+const BookingOrderTable = ({ statusFilter, title = "Booking Orders" }) => {
     const [bookings, setBookings] = useState([])
     const [loading, setLoading] = useState(true)
     const [search, setSearch] = useState("")
     const [page, setPage] = useState(1)
     const [updatingId, setUpdatingId] = useState(null)
+    const navigate = useNavigate()
 
     const fetchBookings = async () => {
         try {
@@ -74,6 +77,7 @@ const BookingOrderTable = () => {
             setBookings(prev =>
                 prev.map(b => b.id === bookingId ? { ...b, status } : b)
             )
+            setPage(1)
             toast.success(`Booking status updated to ${status}`)
         } catch (err) {
             toast.error("Failed to update status")
@@ -83,9 +87,12 @@ const BookingOrderTable = () => {
     }
 
     const filtered = bookings.filter(b =>
-        b.event?.title?.toLowerCase().includes(search.toLowerCase()) ||
-        b.user?.name?.toLowerCase().includes(search.toLowerCase()) ||
-        b.user?.email?.toLowerCase().includes(search.toLowerCase())
+        (!statusFilter || b.status === statusFilter) &&
+        (
+            b.event?.title?.toLowerCase().includes(search.toLowerCase()) ||
+            b.user?.name?.toLowerCase().includes(search.toLowerCase()) ||
+            b.user?.email?.toLowerCase().includes(search.toLowerCase())
+        )
     )
 
     const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE)
@@ -100,7 +107,7 @@ const BookingOrderTable = () => {
                     <div className="flex items-center justify-between gap-4 flex-wrap">
                         <div className="flex items-center gap-4 flex-1">
                             <h2 className="text-lg font-semibold whitespace-nowrap">
-                                Booking Orders
+                                {title}
                             </h2>
 
                             <div className="relative w-full max-w-sm">
@@ -134,7 +141,7 @@ const BookingOrderTable = () => {
                                     <TableHead>Venue</TableHead>
                                     <TableHead>Amount</TableHead>
                                     <TableHead>Status</TableHead>
-                                    <TableHead className="text-right">Update</TableHead>
+                                    <TableHead className="text-right">Details / Status</TableHead>
                                 </TableRow>
                             </TableHeader>
 
@@ -148,7 +155,11 @@ const BookingOrderTable = () => {
                                 ) : paginated.length === 0 ? (
                                     <TableRow>
                                         <TableCell colSpan={7} className="py-16 text-center text-muted-foreground">
-                                            {search ? "No bookings match your search." : "No Bookings Found"}
+                                            {search
+                                                ? "No bookings match your search."
+                                                : statusFilter
+                                                    ? `No ${statusFilter.toLowerCase()} bookings found.`
+                                                    : "No Bookings Found"}
                                         </TableCell>
                                     </TableRow>
                                 ) : paginated.map((booking) => (
@@ -185,21 +196,38 @@ const BookingOrderTable = () => {
                                             </Badge>
                                         </TableCell>
                                         <TableCell className="text-right ">
-                                            <Select
-                                                value={booking.status}
-                                                onValueChange={(val) => handleStatusChange(booking.id, val)}
-                                                disabled={updatingId === booking.id}
-                                            >
-                                                <SelectTrigger className="w-[130px] text-xs">
-                                                    <SelectValue />
-                                                </SelectTrigger>
-                                                <SelectContent>
-                                                    <SelectItem value="PENDING">Pending</SelectItem>
-                                                    <SelectItem value="CONFIRMED">Confirmed</SelectItem>
-                                                    <SelectItem value="CANCELLED">Cancelled</SelectItem>
-                                                    <SelectItem value="COMPLETED">Completed</SelectItem>
-                                                </SelectContent>
-                                            </Select>
+                                            <div className="flex items-center justify-end gap-2">
+                                                <Button
+                                                    type="button"
+                                                    size="icon"
+                                                    variant="ghost"
+                                                    className="cursor-pointer text-gray-600 hover:text-orange-600"
+                                                    aria-label={`View details for booking by ${booking.user?.name || "customer"}`}
+                                                    title="View order details"
+                                                    onClick={() => navigate(
+                                                        `/admin/booking-details/${encodeURIComponent(booking.id)}`,
+                                                        { state: { booking } }
+                                                    )}
+                                                >
+                                                    <Eye size={16} />
+                                                </Button>
+                                                <Select
+                                                    value={booking.status}
+                                                    onValueChange={(val) => handleStatusChange(booking.id, val)}
+                                                    disabled={updatingId === booking.id}
+                                                >
+                                                    <SelectTrigger className="w-[130px] text-xs">
+                                                        <SelectValue />
+                                                    </SelectTrigger>
+                                                    <SelectContent>
+                                                        <SelectItem value="PENDING">Pending</SelectItem>
+                                                        <SelectItem value="CONFIRMED">Confirmed</SelectItem>
+                                                        <SelectItem value="ONGOING">Ongoing</SelectItem>
+                                                        <SelectItem value="CANCELLED">Cancelled</SelectItem>
+                                                        <SelectItem value="COMPLETED">Completed</SelectItem>
+                                                    </SelectContent>
+                                                </Select>
+                                            </div>
                                         </TableCell>
                                     </TableRow>
                                 ))}
