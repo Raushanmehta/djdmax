@@ -41,6 +41,7 @@ import NotFound from "@/page/404/NotFound";
 import Artist from "@/admin/page/artist/Artist";
 import PrivacyPolicy from "@/page/privacy-policy/PrivacyPolicy";
 import Faqs from "@/page/faqs/Faqs";
+import Payment from "@/admin/page/payment/Payment";
 
 
 
@@ -106,6 +107,10 @@ const router = createBrowserRouter([
           { path: "customer-details/:id", element: <CustomerDetails /> },
           { path: "artist", element: <Artist/> },
           { path: "customers", element: <Customer/>},
+          { path: "payments", element: <Payment /> },
+          { path: "payment-successful", element: <Payment statusFilter="SUCCESS" /> },
+          { path: "payment-pending", element: <Payment statusFilter="PENDING" /> },
+          { path: "payment-failed", element: <Payment statusFilter="FAILED" /> },
           { path: "account/profile", element: <AdminAccount /> },
           { path: "update-profile", element: <UpdateAdminProfile /> },
           { path: "update-password", element: <ChangeAdminPassword /> },

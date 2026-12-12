@@ -79,9 +79,8 @@ const AppSidebar = () => {
   ];
 
   const paymentsRoutes = [
-    { path: "/admin/payments", label: "All Payments" },
-    { path: "/admin/payment-pending", label: "Transactions" },
-    { path: "/admin/payment-details", label: "Successful" },
+    { path: "/admin/payments", label: "Transactions" },
+    { path: "/admin/payment-successful", label: "Successful" },
     { path: "/admin/payment-pending", label: "Pending" },
     { path: "/admin/payment-failed", label: "Failed" },
   ];
